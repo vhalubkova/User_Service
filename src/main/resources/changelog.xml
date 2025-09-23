@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+  http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+  <!--  <preConditions>-->
+  <!--    <runningAs username="liquibase"/>-->
+  <!--  </preConditions>-->
+
+  <changeSet id="1" author="halubkova">
+    <createTable tableName="users">
+      <column name="id" type="int" autoIncrement="true">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="name" type="varchar(50)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="surname" type="varchar(50)"/>
+      <column name="birthdate" type="date"/>
+      <column name="email" type="varchar(50)">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+  <changeSet id="2" author="halubkova">
+    <createTable tableName="card_info">
+      <column name="id" type="int" autoIncrement="true">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="user_id" type="int">
+        <constraints nullable="false"/>
+      </column>
+      <column name="number" type="char(16)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="holder" type="varchar(100)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="expiration_date" type="date">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+  <changeSet author="halubkova" id="3_addForeignKeyConstraint">
+    <addForeignKeyConstraint
+      baseTableName="card_info"
+      baseColumnNames="user_id"
+      constraintName="fk_user_id"
+      onDelete="RESTRICT"
+      onUpdate="RESTRICT"
+      referencedTableName="users"
+      referencedColumnNames="id"
+    />
+  </changeSet>
+
+
+</databaseChangeLog>
