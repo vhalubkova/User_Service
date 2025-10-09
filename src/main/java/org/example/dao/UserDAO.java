@@ -103,9 +103,6 @@ public class UserDAO implements IUserDAO {
       UserEntity user = session.get(UserEntity.class, userId);
       user.getCards();
       session.remove(user);
-//      session.createNativeQuery("DELETE FROM users WHERE users.id =:userId",UserEntity.class)
-//          .setParameter("userId",userId)
-//          .executeUpdate();
       transaction.commit();
 
     } catch (Exception e) {
